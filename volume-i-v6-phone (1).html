@@ -18,11 +18,22 @@
   Edition order unchanged from v4: Gift Card, Paperback (default), Hardcover, Hardcover with Dust Jacket, Signed, eBook.
   v6: section label above the illustrations reads "Illustrations" instead of a second "Peek inside".
   v6 phone: Peek Inside is a full-width centered row under the cover; tagline is one line (14.5px at the live 320px iframe).
+  Speed follow-up 2026-12-04, built on the cleaned 2 Dec file (md5 0a53f1b9556755dbe2ca1b99c3ee0a2c).
+  No price, copy, or layout changes. Local Latin fonts (the same Google Latin woff2 files) are
+  preloaded and self-hosted so the box does not wait on a fonts.googleapis.com stylesheet.
+  The default cover is preloaded at the 440-wide Wix transform (Chrome already gets AVIF).
+  Replaces harmonpubgroup/lomh-box / volume-i-v6-phone (1).html. Needs the fonts/ folder beside it.
+
 -->
 <link rel="preconnect" href="https://static.wixstatic.com" crossorigin>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" as="font" type="font/woff2" href="fonts/cinzel-latin-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/ebgaramond-latin-400-600.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/ebgaramond-latin-italic-400.woff2" crossorigin>
+<link rel="preload" as="image" href="https://static.wixstatic.com/media/d66f78_cb5ccbe565ce49718afdb5869ce4f902~mv2.jpg/v1/fit/w_440,h_704,q_80,enc_auto/d66f78_cb5ccbe565ce49718afdb5869ce4f902.webp" fetchpriority="high">
 <style>
+@font-face{font-family:Cinzel;font-style:normal;font-weight:400;font-display:swap;src:url("fonts/cinzel-latin-400.woff2") format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:400 600;font-display:swap;src:url("fonts/ebgaramond-latin-400-600.woff2") format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/ebgaramond-latin-italic-400.woff2") format("woff2")}
 :root{--bg:#F6EFE4;--card:#FBF6EE;--gold:#C9A55A;--heading:#8C1C1C;--ink:#3A2A22;--muted:#6A5346;--btn:#6B3F1D;--nav:#5E1020;
   --line:rgba(201,165,90,.55);--serif:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;--caps:Cinzel,"EB Garamond",Georgia,serif}
 *{box-sizing:border-box}
@@ -227,11 +238,11 @@ function detect(){
   try{if(document.referrer){var r=norm(document.referrer);if(PAGES[r])return r;}}catch(e){}
   return "";
 }
-/* Wix image service: right-sized WebP/AVIF instead of the full original. */
+/* Wix image service: right-sized WebP/AVIF instead of the full original. Fallback src is the smallest srcset candidate. */
 function sized(u,w){if(!u||u.indexOf("static.wixstatic.com/media/")<0||/\/v1\//.test(u))return u;var n=u.split("/").pop().replace(/~mv2\.(png|jpe?g|webp)$/i,".webp");return u+"/v1/fit/w_"+w+",h_"+Math.round(w*1.6)+",q_80,enc_auto/"+n;}
 function setImg(img,u,alt,sizes,ws,eager){img.alt=alt||"";img.decoding="async";
   if(eager){img.setAttribute("fetchpriority","high");img.loading="eager";}else img.loading="lazy";
-  img.srcset=ws.map(function(w){return sized(u,w)+" "+w+"w";}).join(", ");img.sizes=sizes;img.src=sized(u,ws[ws.length-1]);}
+  img.srcset=ws.map(function(w){return sized(u,w)+" "+w+"w";}).join(", ");img.sizes=sizes;img.src=sized(u,ws[0]);}
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
 function parseAmt(s){var m=String(s).replace(/,/g,'').match(/([0-9]+(?:\.[0-9]+)?)/);return m?parseFloat(m[1]):NaN;}
 function setPriceNode(node,regular,id,before){node.textContent=(before||'')+regular;}
