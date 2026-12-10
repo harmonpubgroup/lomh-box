@@ -110,7 +110,6 @@ h1{margin:0;font:500 32px/1 var(--serif);color:var(--heading)}
       "choose choose"
       "editions editions"
       "variant variant"
-      "xmas xmas"
       "status status"
       "note note"
       "ship ship"}
@@ -175,7 +174,6 @@ h1{margin:0;font:500 32px/1 var(--serif);color:var(--heading)}
 (function(){
 "use strict";
 var SITE="https://www.lettersofmyheart.com", NS="lomh-pp";
-var XMAS="Order by December 9 for Christmas!";
 var CHECKOUT_NOTE="Shipping and delivery details available at checkout.";
 var SHIP=["All print orders placed by December 9 will be included in our final Christmas shipment on December 10, 2026.",
           "Order early to give your gift the best chance of arriving before Christmas. Delivery times vary by location and carrier."];
@@ -304,21 +302,21 @@ function render(s){
     placePeek();
     col.appendChild(el("p","choose","Choose Your Edition"));
     var list=el("div","editions");list.setAttribute("role","radiogroup");list.setAttribute("aria-label","Choose Your Edition");col.appendChild(list);
-    var variant=el("p","variant"),order=el("button","order"),xmas=el("p","xmas",XMAS),status=el("p","status"),note=el("p","note");
+    var variant=el("p","variant"),order=el("button","order"),status=el("p","status"),note=el("p","note");
     order.type="button";order.id="orderBtn";status.hidden=true;status.setAttribute("aria-live","polite");
     var btns=d.choices.map(function(c){var b=el("button","edition");b.type="button";b.setAttribute("role","radio");b.dataset.id=c.id;
       b.appendChild(el("span","radio"));b.appendChild(el("span","ename",c.name));var ep=el("span","eprice");setPriceNode(ep,c.price,c.id);b.appendChild(ep);
       b.addEventListener("click",function(){pick(c);});list.appendChild(b);return b;});
     function pick(c){state.c=c;btns.forEach(function(b){b.setAttribute("aria-checked",b.dataset.id===c.id?"true":"false");});
       setPriceNode(priceEl,c.price,c.id,c.name+" ");
-      variant.textContent=c.line;order.textContent=c.label||"Order Now";xmas.hidden=!c.ship;note.textContent=c.note||CHECKOUT_NOTE;
+      variant.textContent=c.line;order.textContent=c.label||"Order Now";note.textContent=c.note||CHECKOUT_NOTE;
       var u=c.img||d.cover,alt=c.img?c.alt:d.alt;if(coverImg&&coverImg.dataset.u!==u){coverImg.dataset.u=u;setImg(coverImg,u,alt,"(min-width:900px) 420px, 220px",[440,840],true);
         coverImg.parentNode.style.setProperty("--ar",c.ar||d.ar||"1/1");}
       height();}
     order.addEventListener("click",function(){var c=state.c;if(!c)return;
       if(c.ext){window.open(c.ext,"_blank","noopener");return;}
       go(c.go);});
-    col.appendChild(variant);col.appendChild(order);col.appendChild(xmas);col.appendChild(status);col.appendChild(note);
+    col.appendChild(variant);col.appendChild(order);col.appendChild(status);col.appendChild(note);
     var det=el("details","ship");det.appendChild(el("summary","","Shipping & Delivery"));var body=el("div","ship-body");
     SHIP.forEach(function(t){body.appendChild(el("p","",t));});det.appendChild(body);det.addEventListener("toggle",height);col.appendChild(det);
     pick(d.choices.filter(function(c){return c.dflt;})[0]||d.choices[0]);
@@ -331,7 +329,6 @@ function render(s){
     var pb=el("p","price-big");setPriceNode(pb,d.price,"set");col.appendChild(pb);if(d.priceNote)col.appendChild(el("p","price-note",d.priceNote));
     if(d.line)col.appendChild(el("p","variant",d.line));
     var ob=el("button","order",d.label);ob.type="button";ob.id="orderBtn";ob.addEventListener("click",function(){go(d.go);});col.appendChild(ob);
-    if(d.xmas)col.appendChild(el("p","xmas",XMAS));
     col.appendChild(el("p","note",CHECKOUT_NOTE));
     if(d.ship){var sd=el("details","ship");sd.appendChild(el("summary","","Shipping & Delivery"));var sb=el("div","ship-body");
       d.ship.forEach(function(t){sb.appendChild(el("p","",t));});sd.appendChild(sb);sd.addEventListener("toggle",height);col.appendChild(sd);}

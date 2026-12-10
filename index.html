@@ -508,7 +508,6 @@ html.shell.shell-available.shell-ph #buyBtn{display:none!important}
       <div class="buy" id="buyWrap">
         <div class="shellBuy" id="shellBuy" aria-hidden="true"><div class="shellPh"></div></div>
         <a class="btn" id="buyBtn" href="#" role="button"></a>
-        <p class="xmas" id="xmas" hidden>Order by December 9 for Christmas!</p>
         <p class="hint" id="hint"></p>
         <p class="tbd" id="tbd" hidden></p>
         <p class="notice" id="notice" role="status"></p>
@@ -647,7 +646,6 @@ html.shell.shell-available.shell-ph #buyBtn{display:none!important}
     if(edition){ edition.classList.toggle('notifyOnly', d.kind==='comingSoon'); }
     var buy=$('buyBtn');
     var wrap=$('buyWrap');
-    var xms=$('xmas'); if(xms) xms.hidden=!(d.kind==='available'&&d.bookId==='lomh-vol1');
     if(d.kind==='available'){
       if(wrap) wrap.hidden=false;
       if(buy){
@@ -1008,7 +1006,6 @@ html.shell.shell-available.shell-ph #buyBtn{display:none!important}
     var bs=buttonState(e),b=$('buyBtn');b.textContent=bs.label;b.setAttribute('aria-disabled',bs.dead?'true':'false');b.hidden=!!bs.hidden;$('buyWrap').hidden=!!bs.hidden&&!s.hint;$('edition').classList.toggle('notifyOnly',comingSoon&&$('buyWrap').hidden&&!eds.some(function(x){return x.purchasable;}));
     if(bs.href){b.href=bs.href;b.target='_blank';b.rel='noopener';}else{b.removeAttribute('target');b.removeAttribute('rel');b.href='#';}
     if(bs.dead)b.removeAttribute('href');
-    var xm=$('xmas');if(xm)xm.hidden=!(book&&book.bookId==='lomh-vol1'&&!comingSoon&&s.destinationType==='wixCart'&&!bs.dead&&!bs.hidden);
     b.dataset.state=comingSoon?'comingSoon':(s.destinationType+(bs.dead?'-disabled':''));
     setNotice('');
     var showTbd=test&&!comingSoon&&s.destinationType!=='wixCart'&&isTbd(s.url)&&!!s.url;
